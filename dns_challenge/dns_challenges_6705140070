@@ -1,0 +1,22 @@
+===BEGIN DNS CHALLENGE SUBMISSION===
+student_id: 6705140070
+assigned_zone: delta.lab
+timestamp: 2026-12-26T11:10:38Z
+---[zone file: /etc/bind/db.delta.lab]---
+$TTL 604800
+@       IN  SOA ns1.delta.lab. admin.delta.lab. ( 2026122601 604800 86400 2419200 604800 )
+@       IN  NS  ns1.delta.lab.
+ns1     IN  A   192.168.86.1
+www     IN  A   192.168.86.35
+mail    IN  A   192.168.86.70
+api     IN  A   192.168.86.116
+---[named-checkzone]---
+zone delta.lab/IN: loaded serial 2026122601
+OK
+---[dig @127.0.0.1 www.delta.lab]---
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 56099
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;www.delta.lab.                 IN      A
+www.delta.lab.          604800  IN      A       192.168.86.35
+===END DNS CHALLENGE SUBMISSION===
